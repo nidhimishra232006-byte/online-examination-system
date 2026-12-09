@@ -1,0 +1,17 @@
+<div class="table-responsive">
+<table class="table align-middle table-hover">
+  <thead><tr><th>Student</th><th>Exam</th><th>Marks</th><th>%</th><th>Submitted</th><th></th></tr></thead>
+  <tbody>
+  {% for r in (rows if rows is defined else recent) %}
+  <tr><td>{{ r.student }}<br><small class="text-muted">{{ r.email }}</small></td><td>{{ r.exam_title }}</td>
+    <td>{{ r.score }} / {{ r.total }}</td>
+    <td><span class="badge {{ 'badge-soft-success' if r.percentage >= 40 else 'badge-soft-danger' }}">{{ r.percentage }}%</span></td>
+    <td class="small">{{ r.submitted_at }}</td>
+    <td class="text-end text-nowrap">
+      <a class="btn btn-sm btn-outline-brand" href="{{ url_for('result', attempt_id=r.id) }}" title="View"><i class="bi bi-eye"></i></a>
+      <form class="d-inline" method="post" action="{{ url_for('delete_result', attempt_id=r.id) }}" data-confirm="Delete this result record?">
+        <button class="btn btn-sm btn-outline-danger" title="Delete"><i class="bi bi-trash"></i></button></form>
+    </td></tr>
+  {% else %}<tr><td colspan="6" class="text-center text-muted py-4">No results yet.</td></tr>{% endfor %}
+  </tbody>
+</table></div>

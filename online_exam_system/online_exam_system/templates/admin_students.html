@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Students{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <h3 class="fw-bold mb-3">Registered Students</h3>
+  <div class="card shadow-soft"><div class="card-body table-responsive">
+    <table class="table align-middle table-hover">
+      <thead><tr><th>#</th><th>Name</th><th>Email</th><th>Registered</th><th>Exams taken</th><th></th></tr></thead>
+      <tbody>
+      {% for s in students %}
+      <tr><td>{{ s.id }}</td><td>{{ s.name }}</td><td>{{ s.email }}</td><td class="small">{{ s.created_at }}</td><td>{{ s.taken }}</td>
+        <td class="text-end"><form method="post" action="{{ url_for('delete_student', uid=s.id) }}" data-confirm="Delete this student and all their results?">
+          <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+      {% else %}<tr><td colspan="6" class="text-center text-muted py-4">No students registered yet.</td></tr>{% endfor %}
+      </tbody></table>
+  </div></div>
+</div>
+{% endblock %}

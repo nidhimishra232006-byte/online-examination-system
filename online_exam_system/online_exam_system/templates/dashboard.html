@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="hero-banner fade-up mb-4">
+    <h2 class="fw-bold mb-1">Hello, {{ session.name }}! 👋</h2>
+    <p class="mb-0">You have {{ exams|length }} exam(s) available and have completed {{ done }}.</p>
+  </div>
+  <div class="row g-4">
+    {% for e in exams %}
+    <div class="col-md-6 col-xl-4 fade-up">
+      <div class="card exam-card h-100">
+        <div class="card-body d-flex flex-column">
+          <div class="d-flex justify-content-between mb-2">
+            <span class="icon-bubble"><i class="bi bi-journal-check"></i></span>
+            {% if e.submitted_at %}<span class="badge badge-soft-success align-self-start">Completed</span>
+            {% elif e.attempt_id %}<span class="badge badge-soft-warning align-self-start">In progress</span>
+            {% else %}<span class="badge badge-soft-primary align-self-start">New</span>{% endif %}
+          </div>
+          <h5 class="fw-bold">{{ e.title }}</h5>
+          <p class="text-muted small flex-grow-1">{{ e.description or 'No description.' }}</p>
+          <div class="meta mb-3">
+            <span><i class="bi bi-clock"></i> {{ e.duration }} min</span>
+            <span><i class="bi bi-question-circle"></i> {{ e.qcount }} Qs</span>
+            <span><i class="bi bi-trophy"></i> {{ e.total_marks }} marks</span>
+          </div>
+          {% if e.submitted_at %}
+            <a class="btn btn-outline-brand w-100" href="{{ url_for('result', attempt_id=e.attempt_id) }}">View Result ({{ e.percentage }}%)</a>
+          {% elif e.attempt_id %}
+            <a class="btn btn-brand w-100" href="{{ url_for('take_exam', attempt_id=e.attempt_id) }}">Resume Exam</a>
+          {% else %}
+            <a class="btn btn-brand w-100" href="{{ url_for('instructions', exam_id=e.id) }}">View &amp; Start <i class="bi bi-arrow-right"></i></a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+    {% else %}
+    <div class="col-12"><div class="empty-state"><i class="bi bi-inbox"></i><p>No exams are available yet. Please check back later.</p></div></div>
+    {% endfor %}
+  </div>
+</div>
+{% endblock %}

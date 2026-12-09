@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Result{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:900px">
+  <div class="card shadow-soft fade-up mb-4"><div class="card-body p-4 text-center">
+    <div class="ring mx-auto mb-3" style="--p:{{ att.percentage }}"><span>{{ att.percentage }}%</span></div>
+    <h3 class="fw-bold">{{ 'Congratulations! You passed 🎉' if passed else 'Keep practising 💪' }}</h3>
+    <p class="text-muted mb-1">{{ exam.title }}{% if session.role == 'admin' %} – {{ student.name }} ({{ student.email }}){% endif %}</p>
+    <div class="row g-3 mt-2">
+      <div class="col-6 col-md-3"><div class="stat-mini"><b>{{ att.score }} / {{ att.total }}</b><small>Marks</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-mini"><b>{{ att.correct_count }}</b><small>Correct</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-mini"><b>{{ att.question_count - att.correct_count }}</b><small>Wrong / skipped</small></div></div>
+      <div class="col-6 col-md-3"><div class="stat-mini"><b class="{{ 'text-success' if passed else 'text-danger' }}">{{ 'PASS' if passed else 'FAIL' }}</b><small>Pass mark {{ pass_percent }}%</small></div></div>
+    </div>
+    <a class="btn btn-brand mt-4" href="{{ url_for('admin_results' if session.role == 'admin' else 'dashboard') }}">Back</a>
+  </div></div>
+
+  <h5 class="fw-bold mb-3">Answer Review</h5>
+  {% for r in rows %}
+  {% set opts = {'A': r.option_a, 'B': r.option_b, 'C': r.option_c, 'D': r.option_d} %}
+  <div class="card mb-3 review-card {{ 'ok' if r.selected == r.correct else 'bad' }}"><div class="card-body">
+    <div class="fw-semibold mb-2">Q{{ loop.index }}. {{ r.text }}
+      {% if r.selected == r.correct %}<i class="bi bi-check-circle-fill text-success"></i>
+      {% else %}<i class="bi bi-x-circle-fill text-danger"></i>{% endif %}</div>
+    {% for k, v in opts.items() %}
+    <div class="review-opt {{ 'correct' if k == r.correct else ('wrong' if k == r.selected else '') }}">
+      <b>{{ k }}.</b> {{ v }}
+      {% if k == r.correct %}<small class="ms-2">✔ Correct answer</small>{% endif %}
+      {% if k == r.selected and k != r.correct %}<small class="ms-2">✘ Your answer</small>{% endif %}
+    </div>
+    {% endfor %}
+    {% if not r.selected %}<small class="text-muted">Not answered</small>{% endif %}
+  </div></div>
+  {% endfor %}
+</div>
+{% endblock %}

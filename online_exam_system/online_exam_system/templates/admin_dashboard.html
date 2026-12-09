@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="hero-banner fade-up mb-4"><h2 class="fw-bold mb-1">Admin Dashboard</h2><p class="mb-0">Overview of your examination system.</p></div>
+  <div class="row g-4 mb-4">
+    {% for label, val, icon in [('Students', stats.students, 'people'), ('Exams', stats.exams, 'journal-text'), ('Questions', stats.questions, 'question-circle'), ('Exams Taken', stats.attempts, 'check2-circle')] %}
+    <div class="col-6 col-lg-3 fade-up"><div class="card stat-card"><div class="card-body">
+      <span class="icon-bubble"><i class="bi bi-{{ icon }}"></i></span>
+      <h2 class="fw-bold mt-2 mb-0 count" data-to="{{ val }}">{{ val }}</h2><span class="text-muted">{{ label }}</span>
+    </div></div></div>
+    {% endfor %}
+  </div>
+  <div class="card shadow-soft"><div class="card-body">
+    <div class="d-flex justify-content-between mb-3"><h5 class="fw-bold">Recent Results</h5>
+      <a href="{{ url_for('admin_results') }}" class="btn btn-sm btn-outline-brand">View all</a></div>
+    {% include "_results_table.html" %}
+  </div></div>
+</div>
+{% endblock %}

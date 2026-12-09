@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Instructions{% endblock %}
+{% block content %}
+<div class="container py-4" style="max-width:800px">
+  <div class="card shadow-soft fade-up"><div class="card-body p-4 p-md-5">
+    <h2 class="fw-bold">{{ exam.title }}</h2>
+    <p class="text-muted">{{ exam.description }}</p>
+    <div class="row text-center g-3 my-3">
+      <div class="col-4"><div class="stat-mini"><i class="bi bi-clock"></i><b>{{ exam.duration }} min</b><small>Duration</small></div></div>
+      <div class="col-4"><div class="stat-mini"><i class="bi bi-question-circle"></i><b>{{ qcount }}</b><small>Questions</small></div></div>
+      <div class="col-4"><div class="stat-mini"><i class="bi bi-trophy"></i><b>{{ exam.total_marks }}</b><small>Total marks</small></div></div>
+    </div>
+    <h5 class="fw-bold mt-4">Instructions</h5>
+    <ul class="instruction-list">
+      <li>Each question has four options; only one is correct.</li>
+      <li>Questions appear in a random order for every student.</li>
+      <li>Use <b>Previous</b> / <b>Next</b> or the question palette to move around.</li>
+      <li>Answers are saved automatically when you select them.</li>
+      <li>The exam is submitted automatically when the timer reaches zero.</li>
+      <li>You can attempt this exam <b>only once</b>. Do not close the timer window.</li>
+    </ul>
+    {% if att and att.submitted_at %}
+      <a class="btn btn-outline-brand" href="{{ url_for('result', attempt_id=att.id) }}">You already took this exam – view result</a>
+    {% elif qcount == 0 %}
+      <div class="alert alert-warning">This exam has no questions yet.</div>
+    {% else %}
+      <form method="post" action="{{ url_for('start_exam', exam_id=exam.id) }}" class="d-flex gap-2">
+        <a class="btn btn-light" href="{{ url_for('dashboard') }}">Back</a>
+        <button class="btn btn-brand px-4"><i class="bi bi-play-fill"></i> {{ 'Resume' if att else 'Start' }} Exam</button>
+      </form>
+    {% endif %}
+  </div></div>
+</div>
+{% endblock %}

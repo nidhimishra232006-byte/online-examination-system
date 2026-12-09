@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Manage Exams{% endblock %}
+{% block content %}
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h3 class="fw-bold mb-0">Manage Exams</h3>
+    <a href="{{ url_for('add_exam') }}" class="btn btn-brand"><i class="bi bi-plus-lg"></i> New Exam</a></div>
+  <div class="card shadow-soft"><div class="card-body table-responsive">
+    <table class="table align-middle table-hover">
+      <thead><tr><th>Title</th><th>Duration</th><th>Marks</th><th>Questions</th><th>Attempts</th><th></th></tr></thead>
+      <tbody>
+      {% for e in exams %}
+      <tr><td class="fw-semibold">{{ e.title }}</td><td>{{ e.duration }} min</td><td>{{ e.total_marks }}</td>
+        <td><span class="badge badge-soft-primary">{{ e.qcount }}</span></td><td>{{ e.acount }}</td>
+        <td class="text-end text-nowrap">
+          <a class="btn btn-sm btn-brand" href="{{ url_for('admin_questions', exam_id=e.id) }}"><i class="bi bi-list-check"></i> Questions</a>
+          <a class="btn btn-sm btn-outline-brand" href="{{ url_for('edit_exam', exam_id=e.id) }}"><i class="bi bi-pencil"></i></a>
+          <form class="d-inline" method="post" action="{{ url_for('delete_exam', exam_id=e.id) }}" data-confirm="Delete this exam, its questions and all results?">
+            <button class="btn btn-sm btn-outline-danger"><i class="bi bi-trash"></i></button></form></td></tr>
+      {% else %}<tr><td colspan="6" class="text-center text-muted py-4">No exams yet. Create one!</td></tr>{% endfor %}
+      </tbody></table>
+  </div></div>
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}Admin Login{% endblock %}
+{% block body_class %}auth-body{% endblock %}
+{% block nav %}{% endblock %}
+{% block content %}
+<div class="auth-wrap">
+  <div class="auth-side d-none d-lg-flex">
+    <div><i class="bi bi-shield-lock-fill display-1"></i>
+      <h1 class="fw-bold mt-3">Admin Console</h1>
+      <p class="lead">Manage exams, questions, students and results.</p></div>
+  </div>
+  <div class="auth-form-side">
+    <div class="auth-card fade-up">
+      <h2 class="fw-bold">Admin Login 🔐</h2>
+      <p class="text-muted mb-4">Authorised staff only</p>
+      <form method="post">
+        <div class="mb-3"><label class="form-label">Email</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-envelope"></i></span>
+          <input type="email" name="email" class="form-control" required autofocus></div></div>
+        <div class="mb-4"><label class="form-label">Password</label>
+          <div class="input-group"><span class="input-group-text"><i class="bi bi-lock"></i></span>
+          <input type="password" name="password" class="form-control" required></div></div>
+        <button class="btn btn-brand w-100 py-2">Login as Admin</button>
+      </form>
+      <p class="text-center mt-4 small"><a href="{{ url_for('login') }}"><i class="bi bi-arrow-left"></i> Student login</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}
